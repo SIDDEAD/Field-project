@@ -1,0 +1,162 @@
+
+<link href="final\stylesheet.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--surface-0);color:var(--text-primary)}
+
+nav{display:flex;align-items:center;gap:16px;padding:14px 28px;border-bottom:0.5px solid var(--border);background:var(--surface-2)}
+.logo{font-family:'Fraunces',serif;font-size:20px;font-weight:600;white-space:nowrap}
+.logo span{color:#000000}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--surface-1);border:0.5px solid var(--border);border-radius:24px;padding:8px 14px}
+.search i{font-size:16px;color:var(--text-muted)}
+.search input{border:100px;background:#000000;font-size:13px;color:var(--text-primary);outline:none;width:100%}
+.nav-links{display:flex;gap:18px;font-size:13px;color:var(--text-secondary);white-space:nowrap}
+.nav-links span{cursor:pointer}
+.nav-links span:hover{color:var(--text-primary)}
+
+.cards-section{padding:24px 28px}
+.cards-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px}
+.cards-track-wrap{overflow:hidden}
+.cards-track{display:flex;gap:12px;transition:transform 0.45s cubic-bezier(.4,0,.2,1)}
+.animal-chip{flex-shrink:0;display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:40px;border:0.5px solid var(--border);background:var(--surface-2);cursor:pointer;font-size:13px;color:var(--text-secondary);transition:all 0.2s}
+.animal-chip.active{background:#E1F5EE;border-color:#5DCAA5;color:#085041}
+.chip-emoji{font-size:18px}
+.track-nav{display:flex;gap:8px;margin-top:12px}
+.tnav{width:28px;height:28px;border-radius:50%;border:0.5px solid var(--border);background:var(--surface-2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;color:var(--text-secondary)}
+.tnav:hover{background:var(--surface-1)}
+
+.showcase{display:grid;grid-template-columns:1fr 1fr;min-height:420px;border-top:0.5px solid var(--border)}
+
+.pet-image-side{display:flex;align-items:center;justify-content:center;font-size:180px;transition:all 0.4s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden}
+.pet-image-side.slide-img{animation:imgIn 0.4s cubic-bezier(.4,0,.2,1)}
+@keyframes imgIn{from{opacity:0;transform:translateX(-32px)}to{opacity:1;transform:translateX(0)}}
+
+.pet-info-side{padding:48px 40px;border-left:0.5px solid var(--border);display:flex;flex-direction:column;justify-content:center;transition:all 0.4s}
+.pet-info-side.slide-info{animation:infoIn 0.4s cubic-bezier(.4,0,.2,1) 0.08s both}
+@keyframes infoIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:translateX(0)}}
+
+.pet-eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#1D9E75;margin-bottom:10px}
+.pet-name-big{font-family:'Fraunces',serif;font-size:42px;font-weight:600;color:var(--text-primary);line-height:1.1;margin-bottom:6px}
+.pet-breed-line{font-size:15px;color:var(--text-secondary);margin-bottom:20px}
+.pet-desc{font-size:15px;color:var(--text-primary);line-height:1.7;margin-bottom:24px}
+.pet-meta-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.pmeta{background:var(--surface-1);border:0.5px solid var(--border);border-radius:8px;padding:10px 14px;text-align:center}
+.pmeta-val{font-size:14px;font-weight:500;color:var(--text-primary)}
+.pmeta-lbl{font-size:10px;color:var(--text-muted);margin-top:2px;text-transform:uppercase;letter-spacing:1px}
+.status-badge{display:inline-block;background:#E1F5EE;color:#085041;border:0.5px solid #9FE1CB;border-radius:20px;font-size:12px;padding:5px 14px;margin-bottom:20px}
+
+.pet-actions{display:flex;gap:10px}
+.btn-adopt{padding:12px 28px;background:#1D9E75;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer}
+.btn-save{padding:12px 20px;background:transparent;color:var(--text-secondary);border:0.5px solid var(--border);border-radius:8px;font-size:14px;cursor:pointer}
+.btn-save:hover{background:var(--surface-1)}
+
+.pet-nav-dots{display:flex;gap:8px;margin-top:32px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--border-strong);cursor:pointer;transition:all 0.2s}
+.dot.active{width:22px;border-radius:4px;background:#1D9E75}
+
+.pet-counter{font-size:12px;color:var(--text-muted);margin-left:auto}
+</style>
+
+<body  style="background-color: rgb(126, 194, 225);">
+<nav>
+  <div class="logo">Paw<span>Find</span></div>
+  <div class="search">
+    <i class="ti ti-search" aria-hidden="true"></i>
+    <input placeholder="Search by name, breed, or location…" readonly>
+  </div>
+  <div class="nav-links">
+    <span>Dogs</span>
+    <span>Cats</span>
+    <span>Rabbits</span>
+    <span>About</span>
+  </div>
+</nav>
+
+<div class="cards-section">
+  <div class="cards-label">Browse by type</div>
+  <div class="cards-track-wrap">
+    <div class="cards-track" id="track">
+      <div class="animal-chip active" onclick="filterType('all',this)"><span class="chip-emoji">🐾</span> All pets</div>
+      <div class="animal-chip" onclick="filterType('dog',this)"><span class="chip-emoji">🐶</span> Dogs</div>
+      <div class="animal-chip" onclick="filterType('cat',this)"><span class="chip-emoji">🐱</span> Cats</div>
+      <div class="animal-chip" onclick="filterType('rabbit',this)"><span class="chip-emoji">🐰</span> Rabbits</div>
+      <div class="animal-chip" onclick="filterType('bird',this)"><span class="chip-emoji">🐦</span> Birds</div>
+      <div class="animal-chip" onclick="filterType('dog',this)"><span class="chip-emoji">🦮</span> Senior dogs</div>
+      <div class="animal-chip" onclick="filterType('cat',this)"><span class="chip-emoji">🐈</span> Kittens</div>
+    </div>
+  </div>
+  <div class="track-nav">
+    <div class="tnav" onclick="slide(-1)">‹</div>
+    <div class="tnav" onclick="slide(1)">›</div>
+  </div>
+</div>
+
+<div class="showcase">
+  <div class="pet-image-side" id="pet-img"></div>
+  <div class="pet-info-side" id="pet-info"></div>
+</div>
+
+<script>
+const PETS=[
+  {name:'Bruno',breed:'Labrador Mix',age:'2 years',gender:'Male',size:'Large',type:'dog',emoji:'🐶',bg:'#FEF3E2',status:'Vaccinated',location:'Bandra Shelter',desc:'Playful and full of energy — Bruno loves fetch, long walks, and being around people. He is great with kids and quickly makes friends with other dogs. A loyal companion who just needs a yard to run in.',food:'Protein kibble twice daily.'},
+  {name:'Luna',breed:'Persian Cat',age:'1 year',gender:'Female',size:'Small',type:'cat',emoji:'🐱',bg:'#F3E8FF',status:'Spayed',location:'Andheri Rescue',desc:'Luna is calm, gentle and loves nothing more than curling up on a warm lap. She prefers quiet indoor spaces and will follow you from room to room. Perfect for apartment living.',food:'High-protein wet food twice daily.'},
+  {name:'Max',breed:'Golden Retriever',age:'3 years',gender:'Male',size:'Large',type:'dog',emoji:'🐕',bg:'#FEF3E2',status:'Trained',location:'Juhu Shelter',desc:'Max is patient, obedient and endlessly warm-hearted. He already knows basic commands and loves swimming. Wonderful with families — he will become the heart of your home.',food:'Dry kibble twice daily.'},
+  {name:'Mochi',breed:'Holland Lop Rabbit',age:'8 months',gender:'Female',size:'Small',type:'rabbit',emoji:'🐰',bg:'#E8F5E9',status:'Healthy',location:'Powai Rescue',desc:'Mochi hops around curiously and loves being stroked behind her ears. She is gentle, quiet, and bonds strongly with her owner. Low maintenance and full of personality.',food:'Unlimited hay and fresh greens daily.'},
+  {name:'Shadow',breed:'Tabby Cat',age:'4 years',gender:'Male',size:'Medium',type:'cat',emoji:'🐈',bg:'#F3E8FF',status:'Neutered',location:'Dadar Shelter',desc:'Shadow is independent but quietly affectionate — he will find you when he wants company. He loves sunny windowsills and is perfectly happy as the only pet in the house.',food:'Dry cat food twice daily.'},
+  {name:'Kiwi',breed:'Budgerigar',age:'1 year',gender:'Female',size:'Tiny',type:'bird',emoji:'🐦',bg:'#E3F2FD',status:'Healthy',location:'Chembur Rescue',desc:'Kiwi is cheerful and chatty — she chirps along to music and is already learning a few words. Easy to care for and endlessly entertaining. Great for first-time pet owners.',food:'Seed mix and fresh millet daily.'},
+];
+
+let filtered=[...PETS], current=0, slidePos=0;
+
+function show(idx){
+  current=idx;
+  const p=filtered[idx];
+
+  const imgEl=document.getElementById('pet-img');
+  imgEl.style.background=p.bg;
+  imgEl.innerHTML=p.emoji;
+  imgEl.classList.remove('slide-img');
+  void imgEl.offsetWidth;
+  imgEl.classList.add('slide-img');
+
+  const infoEl=document.getElementById('pet-info');
+  infoEl.innerHTML=`
+    <div class="pet-eyebrow">${p.location}</div>
+    <div class="pet-name-big">${p.name}</div>
+    <div class="pet-breed-line">${p.breed} · ${p.age}</div>
+    <div class="status-badge">${p.status}</div>
+    <div class="pet-desc">${p.desc}</div>
+    <div class="pet-meta-row">
+      <div class="pmeta"><div class="pmeta-val">${p.age}</div><div class="pmeta-lbl">Age</div></div>
+      <div class="pmeta"><div class="pmeta-val">${p.gender}</div><div class="pmeta-lbl">Gender</div></div>
+      <div class="pmeta"><div class="pmeta-val">${p.size}</div><div class="pmeta-lbl">Size</div></div>
+    </div>
+    <div class="pet-actions">
+      <button class="btn-adopt" onclick="sendPrompt('I want to adopt ${p.name} the ${p.breed}. What are the next steps?')">Adopt ${p.name} ↗</button>
+      <button class="btn-save">Save</button>
+    </div>
+    <div class="pet-nav-dots">
+      ${filtered.map((_,i)=>`<div class="dot${i===idx?' active':''}" onclick="show(${i})"></div>`).join('')}
+      <span class="pet-counter">${idx+1} / ${filtered.length}</span>
+    </div>`;
+  infoEl.classList.remove('slide-info');
+  void infoEl.offsetWidth;
+  infoEl.classList.add('slide-info');
+}
+
+function filterType(type,el){
+  document.querySelectorAll('.animal-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  filtered=type==='all'?[...PETS]:PETS.filter(p=>p.type===type);
+  show(0);
+}
+
+function slide(dir){
+  const track=document.getElementById('track');
+  slidePos=Math.max(0,Math.min(slidePos+dir*180,300));
+  track.style.transform=`translateX(-${slidePos}px)`;
+}
+
+show(0);
+</script>
+</body>
